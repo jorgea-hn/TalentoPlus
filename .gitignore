@@ -1,0 +1,60 @@
+ Archivos que NO deben subirse a GitHub
+
+# Dependencias
+**/node_modules/
+**/bin/
+**/obj/
+
+# Archivos de build
+**/dist/
+**/build/
+**/publish/
+
+# Bases de datos locales
+*.db
+*.sqlite
+*.sqlite3
+
+# Configuración local
+appsettings.Development.json
+.env
+.env.local
+
+# EXCEPCIÓN: Permitir env_configuration.txt para compartir con el profesor
+!env_configuration.txt
+
+# IDEs
+.vs/
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+logs/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Archivos temporales
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Certificados y claves
+*.pfx
+*.key
+*.pem
+
+# Imágenes subidas por usuarios (opcional)
+**/wwwroot/images/products/*
+**/wwwroot/images/machinery/*
+
+# Mantener las carpetas pero no su contenido
+!**/wwwroot/images/products/.gitkeep
+!**/wwwroot/images/machinery/.gitkeep
