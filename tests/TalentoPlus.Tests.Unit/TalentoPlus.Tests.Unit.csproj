@@ -22,4 +22,8 @@
         </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\src\TalentoPlus.Domain\TalentoPlus.Domain.csproj" />
+    </ItemGroup>
+
 </Project>

@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "Importar Empleados desde Excel";
+}
+
+<div class="container mt-4">
+    <h2>Importar Empleados desde Excel</h2>
+    
+    <div class="card mt-4">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" asp-action="Import" asp-controller="Employee">
+                <div class="mb-3">
+                    <label for="file" class="form-label">Seleccionar archivo Excel</label>
+                    <input class="form-control" type="file" name="file" id="file" accept=".xlsx,.xls" required>
+                    <div class="form-text">Formatos soportados: .xlsx, .xls</div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-upload"></i> Importar Archivo
+                </button>
+                <a href="/Employee" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5>Alternativa: Crear Empleados Manualmente</h5>
+        </div>
+        <div class="card-body">
+            <p>Mientras se soluciona la importación de Excel, puede agregar empleados individualmente:</p>
+            <a href="/Employee/Create" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Nuevo Empleado
+            </a>
+        </div>
+    </div>
+</div>

@@ -1,12 +1,12 @@
 namespace TalentoPlus.Domain.ValueObjects;
 
-public record Salary(decimal Value)
+public record Salary(decimal Amount)
 {
-    public static Salary Create(decimal value)
+    public static Salary Create(decimal amount)
     {
-        if (value < 0)
+        if (amount < 0)
             throw new ArgumentException("Invalid salary");
 
-        return new Salary(value);
+        return new Salary(amount);
     }
 }

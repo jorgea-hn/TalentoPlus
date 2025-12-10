@@ -29,6 +29,9 @@ public class Employee
     public int DepartmentId { get; private set; }
     public Department? Department { get; private set; }
 
+    // For API authentication
+    public string? PasswordHash { get; private set; }
+
     private Employee() { }
 
     public Employee(
@@ -61,5 +64,48 @@ public class Employee
         EducationLevel = educationLevel;
         ProfessionalProfile = professionalProfile;
         DepartmentId = departmentId;
+    }
+    
+    
+    public void Update(
+        DocumentNumber documentNumber,
+        string firstName,
+        string lastName,
+        Email email,
+        PhoneNumber phone,
+        string address,
+        DateTime birthDate,
+        DateTime hiringDate,
+        string position,
+        Salary salary,
+        EmployeeStatus status,
+        EducationLevel educationLevel,
+        string professionalProfile,
+        int departmentId)
+    {
+        DocumentNumber = documentNumber;
+        FirstName = firstName;
+        LastName = lastName;
+        Email = email;
+        Phone = phone;
+        Address = address;
+        BirthDate = birthDate;
+        HiringDate = hiringDate;
+        Position = position;
+        Salary = salary;
+        Status = status;
+        EducationLevel = educationLevel;
+        ProfessionalProfile = professionalProfile;
+        DepartmentId = departmentId;
+    }
+
+    public void SetPassword(string passwordHash)
+    {
+        PasswordHash = passwordHash;
+    }
+
+    public bool HasPassword()
+    {
+        return !string.IsNullOrEmpty(PasswordHash);
     }
 }

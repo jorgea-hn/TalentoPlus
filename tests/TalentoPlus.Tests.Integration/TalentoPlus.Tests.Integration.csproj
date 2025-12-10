@@ -22,4 +22,13 @@
         </PackageReference>
     </ItemGroup>
 
+    <ItemGroup>
+      <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="8.0.22" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\src\TalentoPlus.Domain\TalentoPlus.Domain.csproj" />
+      <ProjectReference Include="..\..\src\TalentoPlus.Infrastructure\TalentoPlus.Infrastructure.csproj" />
+    </ItemGroup>
+
 </Project>

@@ -1,13 +1,79 @@
-﻿services:
+﻿version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: talentoplus_postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: talentoplus
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - talentoplus-network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
   talentoplus.web:
     image: talentoplus.web
+    container_name: talentoplus_web
     build:
       context: .
       dockerfile: src/TalentoPlus.Web/Dockerfile
+    ports:
+      - "5000:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=talentoplus;Username=postgres;Password=postgres
+      - Smtp__Host=${SMTP_HOST:-smtp.gmail.com}
+      - Smtp__Port=${SMTP_PORT:-587}
+      - Smtp__Username=${SMTP_USER:-your-email@gmail.com}
+      - Smtp__Password=${SMTP_PASSWORD:-your-app-password}
+      - Smtp__FromEmail=${SMTP_FROM:-noreply@talentoplus.com}
+      - Gemini__ApiKey=${GEMINI_API_KEY:-your-gemini-api-key-here}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - talentoplus-network
 
   talentoplus.api:
     image: talentoplus.api
+    container_name: talentoplus_api
     build:
       context: .
       dockerfile: src/TalentoPlus.Api/Dockerfile
+    ports:
+      - "5001:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=talentoplus;Username=postgres;Password=postgres
+      - JwtSettings__Secret=YourSuperSecretKeyForJWTTokenGeneration123456!
+      - JwtSettings__Issuer=TalentoPlusAPI
+      - JwtSettings__Audience=TalentoPlusClients
+      - JwtSettings__ExpirationInMinutes=1440
+      - Smtp__Host=${SMTP_HOST:-smtp.gmail.com}
+      - Smtp__Port=${SMTP_PORT:-587}
+      - Smtp__Username=${SMTP_USER:-your-email@gmail.com}
+      - Smtp__Password=${SMTP_PASSWORD:-your-app-password}
+      - Smtp__FromEmail=${SMTP_FROM:-noreply@talentoplus.com}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - talentoplus-network
 
+networks:
+  talentoplus-network:
+    driver: bridge
+
+volumes:
+  postgres_data:
